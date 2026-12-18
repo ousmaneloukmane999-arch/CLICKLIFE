@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLICKLIFE - Alex Oyono - JEU COMPLET</title>
+<style>
+body{margin:0;background:#111;color:white;font-family:Arial;text-align:center;padding-bottom:50px}
+#game{width:100%;height:260px;background:linear-gradient(#87CEEB,#2a9d8f);position:relative;overflow:hidden;border:3px solid gold}
+#alex{position:absolute;bottom:20px;left:50px;font-size:55px;transition:0.3s}
+#info{background:#222;padding:10px;border:2px solid gold;font-size:14px;line-height:1.6}
+button{padding:11px;margin:4px;font-size:14px;border-radius:10px;border:none;background:gold;font-weight:bold;cursor:pointer}
+button.red{background:#ff4444;color:white} button.green{background:#00cc66;color:white} button.blue{background:#3399ff;color:white}
+#dialogue{background:white;color:black;padding:14px;margin:10px;border-radius:12px;text-align:left;min-height:90px}
+.tabs button{background:#333;color:white}
+.tabs button.active{background:gold;color:black}
+.section{display:none} .section.active{display:block}
+.card{background:#222;margin:8px;padding:10px;border-radius:10px;text-align:left}
+</style>
+</head>
+<body>
+<h1>🎮 CLICKLIFE</h1>
+<p>Alex Oyono - 18 ans - Du village à Niamey</p>
+
+<div id="info">
+💰 <span id="argent">5500</span>F | 🍔 Faim <span id="faim">70</span>% | 😴 Énergie <span id="energie">80</span>% | ❤️ Amina <span id="amour">0</span>% | ⭐ Rép <span id="rep">5</span> | 📍 <span id="lieu">Grand Marché</span> | 🏠 <span id="maisonTxt">Chez Ibou</span> | 🏍️ <span id="vehiculeTxt">À pied</span> | 👮 Police: <span id="police">0</span>%
+</div>
+
+<div id="game">
+<div id="alex">🧑🏾‍🦱</div>
+<div style="position:absolute;bottom:10px;right:10px;font-size:38px">🏪</div>
+<div style="position:absolute;bottom:10px;left:180px;font-size:38px">🌴</div>
+<div style="position:absolute;top:8px;right:10px">☀️ Niamey 42°</div>
+<div style="position:absolute;top:8px;left:10px" id="villeTxt">📍 NIAMEY</div>
+</div>
+
+<div id="dialogue">Bienvenue Alex Oyono ! Tu viens du village avec 5500F. Tout est possible. Travaille, drague, achète maison, voiture, voyage, deviens Président !</div>
+
+<div class="tabs">
+<button onclick="show('ville')" class="active" id="btn-ville">🌍 VILLE</button>
+<button onclick="show('amour')" id="btn-amour">❤️ AMOUR</button>
+<button onclick="show('maison')" id="btn-maison">🏠 MAISON</button>
+<button onclick="show('voiture')" id="btn-voiture">🚗 VÉHICULE</button>
+<button onclick="show('business')" id="btn-business">🏪 BUSINESS</button>
+<button onclick="show('police2')" id="btn-police2">👮 POLICE</button>
+</div>
+
+<div id="ville" class="section active">
+<button onclick="travailler()">💼 Travailler Marché +3500F</button>
+<button onclick="manger()">🍔 Bissap -500F</button>
+<button onclick="dormir()">😴 Dormir +Énergie</button>
+<button onclick="voyager('Maradi',5000)">🚌 Maradi 5000F</button>
+<button onclick="voyager('Zinder',8000)">🚌 Zinder 8000F</button>
+<button onclick="voyager('Agadez',15000)">🚌 Agadez 15000F</button>
+<button onclick="voyager('Paris',500000)">✈️ Paris 500000F</button>
+<button onclick="voyager('Dubaï',800000)">✈️ Dubaï 800000F</button>
+<button onclick="voyager('Niamey',0)">🏠 Retour Niamey</button>
+</div>
+
+<div id="amour" class="section">
+<div class="card"><b>Amina Diallo</b> - Amour: <span class="amourA">0</span>% <br><button onclick="draguer('Amina',1000)">❤️ Draguer Amina -1000F</button> <button onclick="marier('Amina')">💍 Demander en mariage</button></div>
+<div class="card"><b>Zaza</b> - Amour: <span id="zaza">0</span>% <br><button onclick="draguer2('zaza',800)">❤️ Draguer Zaza -800F</button></div>
+<div class="card"><b>Fafa</b> - Amour: <span id="fafa">0</span>% <br><button onclick="draguer2('fafa',1500)">❤️ Draguer Fafa -1500F</button></div>
+<div class="card"><b>Kady du Plateau</b> - Amour: <span id="kady">0</span>% <br><button onclick="draguer2('kady',5000)">❤️ Draguer Kady -5000F</button></div>
+<div class="card"><b>👶 Enfants:</b> <span id="enfants">0</span> <button onclick="enfant()">👶 Avoir un enfant (si marié)</button></div>
+</div>
+
+<div id="maison" class="section">
+<div class="card">🏚️ Chambre à louer - 20000F <button onclick="acheterMaison('Chambre à louer',20000)">Acheter</button></div>
+<div class="card">🏠 Studio Wadata - 150000F <button onclick="acheterMaison('Studio Wadata',150000)">Acheter</button></div>
+<div class="card">🏡 Villa Plateau - 5000000F <button onclick="acheterMaison('Villa Plateau',5000000)">Acheter</button></div>
+<div class="card">🏢 Immeuble entier - 20000000F <button onclick="acheterMaison('Immeuble entier',20000000)">Acheter</button></div>
+</div>
+
+<div id="voiture" class="section">
+<div class="card">🏍️ Moto Jakarta - 250000F <button onclick="acheterVehicule('Moto Jakarta',250000)">Acheter</button></div>
+<div class="card">🚕 Taxi - 1500000F <button onclick="acheterVehicule('Taxi',1500000)">Acheter</button></div>
+<div class="card">🚗 Voiture - 3500000F <button onclick="acheterVehicule('Voiture',3500000)">Acheter</button></div>
+<div class="card">🚌 Bus - 8000000F <button onclick="acheterVehicule('Bus',8000000)">Acheter</button></div>
+<div class="card">✈️ Avion privé - 50000000F <button onclick="acheterVehicule('Avion privé',50000000)">Acheter</button></div>
+</div>
+
+<div id="business" class="section">
+<button onclick="business('Boutique',50000)">🏪 Ouvrir Boutique 50000F</button>
+<button onclick="business('Restaurant',200000)">🍔 Ouvrir Restaurant 200000F</button>
+<button onclick="business('Salon Coiffure',100000)">💈 Ouvrir Salon 100000F</button>
+<button onclick="business('Garage',300000)">🔧 Ouvrir Garage 300000F</button>
+<p id="businessTxt">Business: Aucun</p>
+</div>
+
+<div id="police2" class="section">
+<button onclick="voler()" class="red">😈 Voler (Risqué)</button>
+<button onclick="braquer()" class="red">🔫 Braquer Boutique</button>
+<button onclick="evader()" class="blue">🏃 S'évader de prison</button>
+<button onclick="payerAmende()" class="green">💰 Payer amende 5000F</button>
+<p id="prisonTxt">Prison: Libre</p>
+</div>
+
+<script>
+let argent=5500,faim=70,energie=80,amour=0,rep=5,police=0,lieu="Grand Marché",maison="Chez Ibou",vehicule="À pied",marie=false,enfants=0,businessTxt="Aucun";
+let amours={zaza:0,fafa:0,kady:0};
+function show(id){
+document.querySelectorAll('.section').forEach(e=>e.classList.remove('active'));
+document.querySelectorAll('.tabs button').forEach(e=>e.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.getElementById('btn-'+id).classList.add('active');
+}
+function update(){
+document.getElementById('argent').innerText=argent;
+document.getElementById('faim').innerText=faim;
+document.getElementById('energie').innerText=energie;
+document.getElementById('amour').innerText=amour;
+document.getElementById('rep').innerText=rep;
+document.getElementById('lieu').innerText=lieu;
+document.getElementById('maisonTxt').innerText=maison;
+document.getElementById('vehiculeTxt').innerText=vehicule;
+document.getElementById('police').innerText=police;
+document.getElementById('zaza').innerText=amours.zaza;
+document.getElementById('fafa').innerText=amours.fafa;
+document.getElementById('kady').innerText=amours.kady;
+document.getElementById('enfants').innerText=enfants;
+document.querySelectorAll('.amourA').forEach(e=>e.innerText=amour);
+}
+function say(t){document.getElementById('dialogue').innerHTML=t;}
+function travailler(){argent+=3500;faim-=10;energie-=10;rep+=5;say("<b>Vieux Boubacar:</b> 'Bien joué Alex ! 3500F.'<br><b>ALEX:</b> 'Alex Oyono ne recule jamais.'");update();}
+function manger(){if(argent<500){say("Pas d'argent ! Va travailler.");return;}argent-=500;faim+=25;say("<b>Tanti Aïcha:</b> 'Bissap bien glacé mon fils.'");update();}
+function dormir(){energie=100;faim-=5;say("Tu as dormi chez Ibou. Énergie 100%. Ibou: 'Ne touche pas à mon parfum !'");update();}
+function voyager(ville,prix){if(argent<prix){say("Pas assez d'argent pour aller à "+ville);return;}argent-=prix;lieu=ville;document.getElementById('villeTxt').innerText="📍 "+ville.toUpperCase();say("<b>CHAUFFEUR:</b> 'Bienvenue à "+ville+" Alex !'<br><b>ALEX:</b> 'Nouvelle ville, nouvelles opportunités.'");update();}
+function draguer(nom,prix){if(argent<prix){say("<b>AMINA:</b> 'Reviens quand t'as de l'argent.'");return;}argent-=prix;amour+=20;if(amour>100)amour=100;say("<b>ALEX:</b> 'Tu es belle comme le coucher du soleil sur le fleuve.'<br><b>AMINA:</b> 'Hahaha ! +20% Amour. Je commence à t'aimer Alex.'");update();}
+function draguer2(qui,prix){if(argent<prix){say("Pas assez d'argent.");return;}argent-=prix;amours[qui]+=20;if(amours[qui]>100)amours[qui]=100;say("Tu as dragué "+qui+" +20% Amour !");update();}
+function marier(nom){if(amour<80){say("Amina: 'Pas encore Alex, prouve-moi que tu m'aimes. Amour doit être 80% minimum. Actuellement: "+amour+"%'");return;}marie=true;say("🎉🎉 <b>AMINA A DIT OUI ! VOUS ÊTES MARIÉS !</b> Tout Niamey est venu au mariage !");update();}
+function enfant(){if(!marie){say("Il faut d'abord te marier avec Amina !");return;}enfants++;say("👶 <b>Félicitations ! Tu as un enfant ! Il s'appelle Petit Oyono. Il va grandir et jouer avec toi plus tard.</b>");update();}
+function acheterMaison(nom,prix){if(argent<prix){say("Pas assez d'argent pour "+nom+" ("+prix+"F). Va travailler !");return;}argent-=prix;maison=nom;say("🏠 <b>Tu as acheté : "+nom+" ! Tu n'es plus chez Ibou !</b>");update();}
+function acheterVehicule(nom,prix){if(argent<prix){say("Pas assez d'argent pour "+nom);return;}argent-=prix;vehicule=nom;say("🚗 <b>Tu as acheté : "+nom+" ! Maintenant tu es un boss à Niamey.</b>");update();}
+function business(nom,prix){if(argent<prix){say("Pas assez pour "+nom);return;}argent-=prix;businessTxt=nom;document.getElementById('businessTxt').innerText="Business: "+nom+" - Tu gagnes 5000F chaque fois que tu cliques sur Travailler maintenant !";say("🏪 <b>Tu as ouvert : "+nom+" ! Tu es devenu businessman !</b>");update();}
+function voler(){let c=Math.random();if(c>0.5){argent+=10000;police+=20;say("<b>ALEX:</b> '10000F volés !'<br>⚠️ Police +20%. Inspecteur Oumarou te cherche !");}else{argent-=2000;police+=30;say("<b>INSPECTEUR OUMAROU:</b> 'ALEX OYONO ! PRISON !' -2000F amende");}update();}
+function braquer(){let c=Math.random();if(c>0.4){argent+=50000;police+=50;say("🔫 Tu as braqué 50000F ! Mais la police est à 50% ! Cache-toi !");}else{police=100;say("🚨 TU ES EN PRISON ! Clique sur S'évader ou Payer amende.");document.getElementById('prisonTxt').innerText="Prison: EN PRISON !";}update();}
+function evader(){if(police<50){say("Tu n'es pas en prison.");return;}police=0;document.getElementById('prisonTxt').innerText="Prison: Libre - Tu t'es évadé comme dans GTA !";say("🏃 Tu t'es évadé ! Tu cours dans les rues de Niamey !");update();}
+function payerAmende(){if(argent<5000){say("Pas assez pour payer.");return;}argent-=5000;police=0;document.getElementById('prisonTxt').innerText="Prison: Libre";say("Tu as payé l'amende. Tu es libre.");update();}
+</script>
+</body>
+</html>
